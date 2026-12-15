@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>印尼 C 店 · 运营目标</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#172e27;font:15px/1.55 Inter,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#143e34;color:white;padding:34px max(4vw,20px) 30px}header small{color:#b8d6c8;letter-spacing:.08em}h1{font-size:clamp(26px,4vw,42px);margin:5px 0 2px;letter-spacing:-.04em}header p{margin:5px 0 0;color:#d6e8df}
+main{max-width:1400px;margin:auto;padding:24px 4vw 50px}.bar,.links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:16px}
+select,a{background:white;border:1px solid #c8d5cb;border-radius:7px;padding:7px 12px;color:#184937;text-decoration:none;font:inherit}label select{margin-left:7px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+article,.table{background:white;border:1px solid #d9e1da;border-radius:10px}article{padding:15px}article strong{display:block;font-size:25px;margin:4px 0}.sub,small{font-size:12px;color:#536960}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid #e3e9e3}th:first-child,td:first-child{text-align:left}th{background:#edf2ec;color:#415b50}td strong{font-size:17px}.parent td{background:#f3f7f3}.child{padding-left:32px}td small{display:block}.bad{color:#a03921}.ok{color:#126347}.muted{color:#68786c}
+h2{font-size:21px;margin:24px 0 10px}details{margin-top:18px}#stale{color:#93451f}summary{cursor:pointer}.parameters{display:flex;flex-wrap:wrap;gap:12px 32px}.parameters dt{color:#536960}.parameters dd{margin:2px 0;font-weight:600}footer{margin-top:22px}
+article small{display:block}
+</style>
+<header><small>ACMEBEAUTY / 印尼 C 店</small><h1>经营目标与实绩</h1><p>Daily GMV &amp; Net Margin Target Dashboard</p></header>
+<main><div class="bar"><label>数据日期<select id="day"></select></label><div class="links"><a id="raw">下载平台原表</a><a id="csv">下载当日对比</a></div></div><p id="stale"></p>
+<p>果酸、生姜精华、发膜维稳　·　377 面霜增量</p><p id="stage"></p><h2>全店日指标与参考值</h2><div class="cards" id="summary"></div>
+<h2>渠道日目标</h2>
+<div class="table"><table><thead><tr><th>流量来源</th><th>曝光 / 观看</th><th>商品点击</th><th>归因下单</th><th>有效单（估算）</th></tr></thead><tbody id="channels"></tbody></table></div>
+<details><summary>目标参数</summary><dl class="parameters">
+<div><dt>阶段起始</dt><dd>2026-12-09</dd></div><div><dt>预算汇率（IDR / USD）</dt><dd>18,288.90</dd></div>
+<div><dt>有效客单价（盾）</dt><dd>56,000–62,000</dd></div><div><dt>渠道结构基期</dt><dd>2026 年 6 月</dd></div>
+</dl></details>
+<footer class="sub">来源：sample_store_id · Shopee Business Insights · 印尼西部时间</footer></main>
+<script>
+const historyData=/*REPORT_DATA*/{};
+const el=id=>document.getElementById(id);
+const fmt=v=>v==null?'—':v.toLocaleString('zh-CN',{maximumFractionDigits:Math.abs(v)<20?1:0});
+const bounds=r=>r.low===r.high?fmt(r.low):fmt(r.low)+' – '+fmt(r.high);
+const dates=Object.keys(historyData).sort().reverse();
+for(const d of dates)el('day').add(new Option(d,d));
+const titles={placedGmv:'下单 GMV · 盾',uv:'日去重访客',click:'全店商品点击',placed:'全店下单',net:'有效订单',aov:'有效客单价 · 盾'};
+function status(r){if(r.actual==null)return '<small class="muted">平台缺数据</small>';return '<small class="'+(r.gap>0?'bad':'ok')+'">'+(r.gap>0?'距下限 '+fmt(r.gap):r.status)+'</small>'}
+function show(){
+ const d=el('day').value,rows=historyData[d],shop=rows.filter(r=>r.group==='全店');
+ const margin=shop.find(r=>r.metric==='placedGmv')?.profitReview;
+ const average=margin?.avg7dGmvUsd;
+ el('stage').textContent='近 7 日日均 GMV　'+(Number.isFinite(average)?'$'+average.toFixed(2):'待更新')+'　·　当日毛利率　'+(margin?margin.lowPct+(margin.lowPct===margin.highPct?'':'–'+margin.highPct)+'%（'+margin.basis+'）':'待更新');
+ el('summary').innerHTML=Object.keys(titles).map(k=>{const r=shop.find(x=>x.metric===k);return '<article>'+titles[k]+'<strong>'+fmt(r.actual)+'</strong><small>目标 '+bounds(r)+'</small>'+status(r)+'</article>'}).join('');
+ const sub=rows.filter(r=>r.group!=='全店'),series=new Map();
+ for(const r of sub){const k=r.group+'/'+r.name;if(!series.has(k))series.set(k,[]);series.get(k).push(r)}
+ el('channels').innerHTML=[...series.values()].map(list=>{const r=list[0],isParent=r.name===r.group;return '<tr class="'+(isParent?'parent':'')+'"><td class="'+(isParent?'':'child')+'">'+r.name+'</td>'+list.map(v=>'<td><strong>'+fmt(v.actual)+'</strong><small>目标 '+bounds(v)+'</small>'+status(v)+'</td>').join('')+'</tr>'}).join('');
+ for(const [id,link] of [['raw','每日原表/'+d+'.xlsx'],['csv','每日对比/'+d+'.csv']]){el(id).href=link;el(id).setAttribute('download','')}
+ const yesterday=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()-86400000));
+ el('stale').textContent=dates[0]<yesterday?'最近成功导出 '+dates[0]+'，尚待更新至 '+yesterday:'';
+}
+el('day').onchange=show;if(dates.length)show();
+</script></html>

@@ -1,0 +1,37 @@
+#!/bin/zsh
+set -eu
+cd -- "${0:A:h}"
+export PYTHONDONTWRITEBYTECODE=1
+if [[ -n "${SHOPEE_PYTHON:-}" ]]; then
+  candidates=("$SHOPEE_PYTHON")
+else
+  candidates=(/usr/bin/python3 "${commands[python3]:-}" "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3")
+fi
+runtime=""
+for candidate in "${candidates[@]}"; do
+  if [[ -x "$candidate" ]] && "$candidate" -c 'from PIL import Image; from lxml import etree; import openpyxl' 2>/dev/null; then
+    runtime="$candidate"
+    break
+  fi
+done
+if [[ -z "$runtime" ]]; then
+  echo '需要包含 Pillow、lxml 和 openpyxl 的 Python。可用 SHOPEE_PYTHON 指定解释器。'
+  exit 1
+fi
+if [[ "${1:-}" == "--listing" ]]; then
+  shift
+  exec "$runtime" -B -u listing.py "$@"
+fi
+if [[ "${1:-}" == "--copy" ]]; then
+  shift
+  exec "$runtime" -B copywriter.py "$@"
+fi
+if [[ "${1:-}" == "--cloud" ]]; then
+  shift
+  exec "$runtime" -B -u cloud.py "$@"
+fi
+if [[ "${1:-}" == "--workbench" ]]; then
+  shift
+  exec "$runtime" -B server.py "$@"
+fi
+exec "$runtime" -B workflow.py "$@"

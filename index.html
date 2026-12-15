@@ -1,0 +1,300 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>运营工作台 · 印尼 C 店</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/promo_ops.css"><script defer src="/ui.js"></script><script defer src="/copy.js"></script><script defer src="/listing.js"></script><script defer src="/ads.js"></script><script defer src="/vouchers.js"></script><script defer src="/marketing.js"></script><script defer src="/ams.js"></script><script defer src="/promo_ops.js"></script><script defer src="/operations.js"></script></head><body>
+<div class="wb-shell">
+  <aside class="wb-sidebar" id="wb-sidebar" aria-label="工作台导航">
+    <div class="wb-side-head">
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true">▧</span> AcmeBeauty <small>/</small> <span>店铺运营</span></a>
+      <div class="wb-store"><span class="wb-dot" aria-hidden="true"></span><span>印尼 C 店</span><b>sample_store_id</b></div>
+    </div>
+    <nav class="wb-nav" aria-label="工作台板块">
+      <a href="#home" id="area-home" class="wb-item wb-item-top" data-route="#home">工作台首页</a>
+
+      <div class="wb-group">
+        <a href="#operations" id="area-operations" class="wb-group-title">经营分析</a>
+        <a href="#operations" class="wb-item" data-route="#operations">店铺总览</a>
+        <a href="#operations/channels" class="wb-item" data-route="#operations/channels">渠道表现</a>
+        <a href="#operations/links" class="wb-item" data-route="#operations/links">商品链接</a>
+        <a href="#operations/ads" class="wb-item" data-route="#operations/ads">广告分析</a>
+        <a href="#operations/buyers" class="wb-item" data-route="#operations/buyers">新老客</a>
+      </div>
+
+      <div class="wb-group">
+        <a href="#marketing" id="area-marketing" class="wb-group-title">营销操作</a>
+        <a href="#marketing" class="wb-item" data-route="#marketing">营销总览</a>
+        <details class="wb-sub" data-sub="price">
+          <summary>价格管理</summary>
+          <a href="#marketing/discount" class="wb-item" data-route="#marketing/discount">商品折扣改价</a>
+          <a href="#marketing/flash" class="wb-item" data-route="#marketing/flash">闪购改价与启停</a>
+        </details>
+        <details class="wb-sub" data-sub="enroll">
+          <summary>活动报名</summary>
+          <a href="#marketing/nominate" class="wb-item" data-route="#marketing/nominate">商品活动提报</a>
+          <a href="#marketing/cofund" class="wb-item" data-route="#marketing/cofund">共同出资券报名</a>
+          <a href="#marketing/vouchers" class="wb-item" data-route="#marketing/vouchers">商品满减券</a>
+        </details>
+        <details class="wb-sub" data-sub="exit">
+          <summary>活动退出</summary>
+          <a href="#marketing/flash_exit" class="wb-item" data-route="#marketing/flash_exit">退出店铺闪购</a>
+          <a href="#marketing/campaign_exit" class="wb-item" data-route="#marketing/campaign_exit">退出平台大促</a>
+          <a href="#marketing/live_exit" class="wb-item" data-route="#marketing/live_exit">退出达人专属直播</a>
+        </details>
+        <details class="wb-sub" data-sub="commission">
+          <summary>佣金与广告</summary>
+          <a href="#marketing/ams_rate" class="wb-item" data-route="#marketing/ams_rate">AMS 公开佣金</a>
+          <a href="#marketing/roas" class="wb-item" data-route="#marketing/roas">广告目标 ROAS</a>
+        </details>
+        <details class="wb-sub" data-sub="monitor">
+          <summary>巡检与记录</summary>
+          <a href="#marketing/checks" class="wb-item" data-route="#marketing/checks">营销巡检</a>
+          <a href="#marketing/ams" class="wb-item" data-route="#marketing/ams">AMS 监控</a>
+          <a href="#marketing/history" class="wb-item" data-route="#marketing/history">营销操作记录</a>
+        </details>
+      </div>
+
+      <div class="wb-group">
+        <a href="#products" id="area-products" class="wb-group-title">商品管理</a>
+        <a href="#products/listing" class="wb-item" data-route="#products/listing">新品上架</a>
+        <a href="#products/edit" class="wb-item" data-route="#products/edit">商品换图</a>
+        <a href="#products/copy" class="wb-item" data-route="#products/copy">标题与描述</a>
+        <a href="#products/cloud" class="wb-item" data-route="#products/cloud">媒体上传</a>
+        <a href="#products/history" class="wb-item" data-route="#products/history">执行记录</a>
+      </div>
+
+      <div class="wb-group">
+        <span class="wb-group-title wb-group-static">内容发布</span>
+        <a href="/videos" class="wb-item wb-item-ext"><span>视频发布</span><small class="wb-pill">C / Mall</small></a>
+      </div>
+    </nav>
+  </aside>
+  <div class="wb-backdrop" id="wb-backdrop" hidden></div>
+
+  <div class="wb-main">
+    <header class="wb-topbar">
+      <div class="wb-top-left">
+        <button type="button" class="wb-menu-btn" id="wb-menu-btn" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+        <div class="wb-crumb" id="wb-crumb"><span>运营工作台</span><b>工作台首页</b></div>
+      </div>
+      <div class="shop"><span class="wb-dot" aria-hidden="true"></span>印尼 C 店 <b>sample_store_id</b></div>
+    </header>
+
+    <main class="wb-canvas">
+      <section id="home" aria-label="功能分区"><div class="bento-grid" id="home-groups"></div></section>
+
+      <div id="products" hidden>
+        <div class="panel prod-header">
+          <div class="prod-header-top">
+            <nav class="seg-tabs" aria-label="商品管理功能">
+              <button id="tab-edit" class="active">商品换图</button>
+              <button id="tab-cloud">本地上传到云端</button>
+              <button id="tab-copy">标题与描述</button>
+              <button id="tab-listing">新品上架</button>
+              <button id="tab-history">执行记录</button>
+            </nav>
+            <div class="prod-utils">
+              <button id="roster-sync">同步在架母表</button>
+              <button id="refresh">↻ 同步商品目录</button>
+              <button id="pricing">SKU 定价表 ↗</button>
+            </div>
+          </div>
+          <div class="prod-meta">
+            <small id="roster-info" role="status">读取在架母表…</small>
+            <a id="roster-file" href="/roster-file" hidden>下载母表 ↓</a>
+          </div>
+        </div>
+        <div id="status" role="status"></div>
+        <section id="edit">
+          <div class="columns">
+            <div class="panel select"><h2>选择商品</h2><label for="pids">商品 PID</label><textarea id="pids" rows="2" placeholder="输入一个或多个 PID，用空格或换行分隔"></textarea><button id="add" disabled class="dark">添加到任务</button><small id="source"></small><div id="selection"></div></div>
+            <div class="panel gallery"><div class="line"><h2>本地图库</h2><button id="library" class="link">打开文件夹 ↗</button></div><div id="gallery"></div><details><summary>套组主图与轮播</summary><p>选中商品后，指定套组主图和提供轮播图的主商品。</p><label>主图分类 <select id="bundle-group"></select></label><label>主图文件 <select id="bundle-cover"></select></label><label>沿用轮播的主商品或图库 <select id="bundle-main"></select></label><button id="bundle-set">使用此搭配</button></details></div>
+          </div>
+          <div class="panel preview"><div class="line"><h2>换图预览</h2><span id="total"></span></div><div id="previews"></div><footer><span id="summary"></span><div><button id="check" disabled>只核对线上图片</button><button id="run" disabled class="primary">执行换图</button></div></footer></div>
+        </section>
+        <section id="cloud" hidden>
+          <div class="panel"><h2>上传到媒体空间 / 商品图</h2><div class="columns"><div><label for="cloud-group">单张或多张图片的目标分类</label><input id="cloud-group" list="cloud-names" placeholder="例如：祛痘洁面"><datalist id="cloud-names"></datalist><p><label>选择图片 <input id="cloud-files" type="file" accept=".jpg,.jpeg,.png" multiple></label></p><p><label>选择整个文件夹 <input id="cloud-folder" type="file" webkitdirectory multiple></label></p><small>选择文件夹时，以图片所在文件夹名分类。原图同步保存到本地商品图库。</small></div><div><label for="old-group">或从已归档图库添加</label><select id="old-group"></select><div id="pick-grid" class="pick-grid"></div><button id="queue-group">加入队列</button></div></div><div id="cloud-queue"></div><footer><span id="cloud-total">待上传 0 张</span><button id="cloud-run" class="primary" disabled>上传到 C 店云端</button></footer></div>
+        </section>
+        <section id="copy" hidden>
+          <div class="columns">
+            <div class="panel copy-form"><h2>拟稿资料</h2><label>文案类型<select id="copy-mode"><option value="single">单品</option><option value="bundle">组合套组（含同款多件）</option></select></label><label>关联 C 店商品（可选）<select id="copy-pid"><option value="">新品或通用草稿</option></select></label>
+            <p id="copy-reference"></p><label>产品<select id="copy-product"></select></label>
+            <div id="copy-custom" hidden><label>印尼语品名<input id="copy-name"></label><label>已确认的产品特点（印尼语）<textarea id="copy-feature" rows="3"></textarea></label><label>每件规格<input id="copy-custom-size" placeholder="如 100 mL"></label></div>
+            <label id="copy-size-label">每件规格<select id="copy-size"></select></label><label>件数<input id="copy-qty" type="number" min="1" max="999" value="1"></label>
+            <button id="copy-add">加入本次拟稿</button><p id="copy-composition" aria-live="polite" hidden></p><ul id="copy-items"></ul><details><summary>补充本条商品的卖点或用法</summary><label>已确认的卖点短语（印尼语）<input id="copy-selling"></label><label>包装用法（印尼语）<textarea id="copy-usage" rows="2"></textarea></label></details><button id="copy-generate" class="primary" disabled>生成印尼语文案</button>
+            <p><small id="copy-source"></small></p></div>
+            <div class="panel copy-form"><h2>商品文案</h2><div id="copy-candidates"></div><label>商品标题<input id="copy-title" lang="id" aria-describedby="copy-count" disabled></label><small id="copy-count" aria-live="polite">标题目标 120–150 个字符，使用空格分词</small>
+            <label>商品页描述<textarea id="copy-description" rows="16" lang="id" disabled></textarea></label><p id="copy-check" role="status"></p><div class="actions"><button id="copy-clipboard" disabled>复制文案</button><button id="copy-transfer" disabled>用于新品上架</button><button id="copy-save" class="primary" disabled>保存本地草稿</button></div><p id="copy-status" role="status"></p>
+            <hr><label>已保存的版本<select id="copy-saved"></select></label><button id="copy-restore" disabled>载入草稿</button></div>
+          </div>
+        </section>
+        <section id="listing" hidden>
+          <div class="columns"><div class="panel copy-form"><h2>新品资料</h2>
+          <label>定价表商品<select id="new-product"></select></label><label>现用图库<select id="new-gallery"></select></label>
+          <label>套组沿用轮播的主商品图库（可选）<select id="new-main"></select></label><label>末级类目 ID<input id="new-category" inputmode="numeric"></label>
+          <label>商品标题<input id="new-title" lang="id" maxlength="150"></label><label>商品页描述<textarea id="new-desc" rows="9" lang="id"></textarea></label>
+          <button id="new-copy">前往拟稿</button></div><div class="panel copy-form"><h2>销售规格</h2>
+          <p>默认 1pcs 和 2pcs，素颜霜使用 1pcs 和 3pcs；每个规格对应一个 SKU，两种规格图均取本链接主图。</p>
+          <div id="new-variants"></div><p><small>上架价按定价表日常价 × 10 预填，可逐项修改。</small></p><button id="new-prepare" class="primary">下载模板并生成上架表</button>
+          </div></div><div class="panel listing-jobs"><h2>上架批次</h2><p id="new-status" role="status"></p><div id="new-jobs"></div></div>
+        </section>
+        <section id="history" hidden><div class="panel"><div class="line"><h2>执行记录</h2><button class="link" id="archive">打开归档 ↗</button></div><div id="jobs"></div></div></section>
+      </div>
+
+      <section id="marketing" hidden aria-label="营销操作">
+        <div id="promo-menu" class="bento-grid"></div>
+        <nav id="promo-back" class="promo-back-bar" hidden><a href="#marketing">‹ 返回营销总览</a></nav>
+        <section id="promo-form" hidden>
+          <div class="promo-head"><h2 id="promo-title"></h2><span class="hub-tag">印尼 C 店 · sample_store_id</span></div>
+          <form id="promo-input" class="panel">
+            <div id="scope-block"><div class="ops-heading"><h3>活动场次</h3><button type="button" id="scope-load">读取 C 店场次</button></div>
+              <div id="scope-tools" hidden><button type="button" id="scope-all">全选场次</button> <button type="button" id="scope-none">清空场次</button></div><div id="scope-picks"></div><label id="scope-label" for="promo-scopes">场次 ID 或后台详情链接，每行一场</label>
+              <textarea id="promo-scopes" rows="2"></textarea></div>
+            <div class="ops-heading"><h3 id="target-heading">操作目标</h3><button type="button" id="promo-bulk">批量粘贴</button></div>
+            <div id="promo-sku-bar" class="promo-line" hidden><label>按 SKU 选规格<input id="promo-sku" list="promo-skus"></label><datalist id="promo-skus"></datalist>
+              <button type="button" id="promo-sku-add">加入匹配规格</button><button type="button" id="promo-price-fill">按母表补齐价格</button></div>
+            <div id="promo-rows"></div><button type="button" id="promo-add">＋ 添加一行</button>
+            <div id="promo-paste" hidden><label id="promo-columns" for="promo-targets"></label><textarea id="promo-targets" rows="4"></textarea></div>
+            <datalist id="promo-products"></datalist><datalist id="promo-models"></datalist><datalist id="promo-ads"></datalist>
+            <label id="promo-stock-switch" hidden>变体状态 <select id="promo-switch"><option value="keep">保持原状态</option><option value="on">开启</option><option value="off">关闭</option></select></label>
+            <label id="promo-exit-mode" hidden>退出方式 <select id="promo-exit-reason"><option value="withdraw">直接撤回</option><option value="stock">直接撤回或申请缺货退出</option></select></label>
+            <p id="promo-hint"></p><div class="promo-actions"><button class="primary" id="promo-preview">核对后台</button></div>
+          </form>
+          <section id="promo-review" class="panel" hidden></section>
+        </section>
+        <section id="promo-history" class="panel" hidden><h2>营销操作记录</h2><div id="promo-log"></div></section>
+        <p id="promo-message" role="status"></p>
+        <div id="marketing-checks">
+          <div class="panel checks-head"><div class="intro"><h2>营销巡检</h2><button id="marketing-check" class="dark">立即巡检</button></div><p id="marketing-status" role="status"></p></div>
+          <div class="checks-stack">
+            <section class="panel"><div class="ops-heading"><h3>折扣到期提醒</h3><a href="https://seller.shopee.co.id/portal/marketing/list/discount" target="_blank" rel="noreferrer">打开折扣列表 ↗</a></div>
+            <p id="marketing-discounts-note"></p><div class="ops-table"><table><thead><tr><th>活动名称</th><th>类型</th><th>截止时间（WIB）</th><th>续建提醒</th></tr></thead><tbody id="marketing-discounts"></tbody></table></div></section>
+            <section class="panel"><div class="ops-heading"><h3>未来 24 小时闪购</h3><a href="https://seller.shopee.co.id/portal/marketing/shop-flash-sale/list" target="_blank" rel="noreferrer">打开闪购排期 ↗</a></div>
+            <p id="marketing-flash-note"></p><div class="ops-table"><table><thead><tr><th>开始（WIB）</th><th>结束（WIB）</th><th>启用商品数</th><th>时段状态</th></tr></thead><tbody id="marketing-flash"></tbody></table></div></section>
+            <section class="panel"><div class="ops-heading"><h3>常驻优惠券</h3><a href="https://seller.shopee.co.id/portal/marketing/vouchers/list" target="_blank" rel="noreferrer">打开优惠券列表 ↗</a></div>
+            <p id="marketing-vouchers-note"></p><div class="ops-table"><table><thead><tr><th>券类型</th><th>当前可用券</th><th>连续覆盖至（WIB）</th><th>下张券开始（WIB）</th><th>巡检结果</th></tr></thead><tbody id="marketing-vouchers"></tbody></table></div></section>
+          </div>
+        </div>
+        <section id="marketing-vouchers-form" hidden aria-label="商品满减券">
+          <div class="promo-head"><h2>批量创建商品满减券</h2><a class="hub-more" href="https://seller.shopee.co.id/portal/marketing/vouchers/list" target="_blank" rel="noreferrer">Shopee 券列表 ↗</a></div>
+          <div class="panel voucher-card">
+            <div class="voucher-split">
+              <div class="voucher-col">
+                <label for="voucher-language">用一句话填写活动</label>
+                <textarea id="voucher-language" rows="3" placeholder="例如：明天晚上8点到10点，祛痘凝胶和377面霜满4万减1万，每款30张"></textarea>
+                <div class="actions"><button id="voucher-parse">解析到表单</button><button id="voucher-nov">载入 11 月新品活动</button></div>
+                <p id="voucher-interpret" role="status"></p>
+                <div class="ops-controls voucher-time"><label>首场日期 <input type="date" id="voucher-start"></label><label>末场日期 <input type="date" id="voucher-end"></label>
+                <label>每天开始 <input type="time" id="voucher-from" value="00:00"></label><label>每天结束 <input type="time" id="voucher-to" value="01:00"></label></div>
+                <small>雅加达时间（GMT+7）。结束时间早于或等于开始时间时，按次日结束。</small>
+              </div>
+              <div class="voucher-col">
+                <div class="ops-heading"><h4>适用商品与金额</h4><button id="voucher-add">添加商品</button></div>
+                <div id="voucher-items"></div><datalist id="voucher-catalog"></datalist>
+                <p><small>每个 PID 每天单独建一张商品券。金额单位为印尼盾，次数按每款每场填写，每位买家每张限用一次。链接内各规格和多件购物篮均可达到门槛。</small></p>
+              </div>
+            </div>
+            <div class="promo-actions"><button id="voucher-check">核对后台并预览</button><button id="voucher-apply" class="primary" disabled>创建待建券</button></div>
+          </div>
+          <p id="voucher-message" role="status"></p>
+          <div class="ops-table" id="voucher-results" hidden><table><thead><tr><th>使用时段（WIB）</th><th>商品 / PID</th><th>满减（Rp）</th><th>1pcs 券后</th><th>次数</th><th>券码</th><th>平台状态</th></tr></thead><tbody id="voucher-rows"></tbody></table></div>
+        </section>
+        <section id="marketing-ams" hidden aria-label="AMS 联盟营销"><div class="panel ams-shell"><p id="ams-status" role="status"></p><div id="ams-content"></div></div></section>
+      </section>
+
+      <section id="operations" hidden aria-label="经营">
+        <div class="panel ops-toolbar">
+          <nav class="ops-nav seg-tabs" aria-label="经营分区">
+            <a href="#operations" data-view="overview">店铺总览</a>
+            <a href="#operations/channels" data-view="channels">渠道表现</a>
+            <a href="#operations/links" data-view="links">商品链接</a>
+            <a href="#operations/ads" data-view="ads">广告分析</a>
+            <a href="#operations/buyers" data-view="buyers">新老客</a>
+          </nav>
+          <label class="ops-controls ops-date-pick"><span>数据日期</span><select id="ops-date"></select></label>
+        </div>
+        <div role="status" id="ops-status"></div>
+        <section data-panel="overview" aria-label="店铺总览" hidden>
+          <div class="ops-stack">
+            <div class="panel ops-section">
+              <div class="ops-heading"><h3>阶段经营目标</h3><small>美元 · 基期 12/2–12/8 · 跨品套装单列</small></div>
+              <dl class="ops-facts ops-facts-cards"><div><dt>近 7 日日均 GMV · 目标 &gt; $1,200</dt><dd id="ops-stage-volume">—</dd></div><div><dt>当日毛利率 · 目标约 25%</dt><dd id="ops-stage-margin">—</dd></div></dl>
+              <div class="ops-table"><table><thead><tr><th>重点品类</th><th>当日链接 GMV</th><th>阶段前日均 GMV</th><th>经营重点</th></tr></thead><tbody id="ops-stage-products"></tbody></table></div>
+            </div>
+            <div class="panel ops-section">
+              <div class="ops-heading"><h3>全店日指标与参考值</h3><div class="ops-controls"><a id="ops-xlsx" hidden>下载平台原表</a></div></div>
+              <div id="ops-kpis"></div>
+              <details class="ops-parameters"><summary>目标参数</summary><dl class="ops-facts">
+                <div><dt>阶段起始</dt><dd>2026-12-09</dd></div><div><dt>预算汇率（IDR / USD）</dt><dd>18,288.90</dd></div>
+                <div><dt>有效客单价（盾）</dt><dd>56,000–62,000</dd></div><div><dt>渠道结构基期</dt><dd>2026 年 6 月</dd></div>
+              </dl></details>
+            </div>
+          </div>
+        </section>
+        <section data-panel="channels" aria-label="渠道表现" hidden>
+          <div class="panel ops-section">
+            <div class="ops-heading"><h3>渠道日目标</h3><div class="ops-controls"><a id="ops-csv" hidden>下载对比明细</a></div></div>
+            <div id="ops-detail" class="ops-table" hidden><table><thead><tr><th>渠道</th><th>曝光 / 观看</th><th>商品点击</th><th>归因下单</th><th>预计有效单</th></tr></thead><tbody id="ops-rows"></tbody></table></div>
+          </div>
+        </section>
+        <section data-panel="links" aria-label="商品链接" hidden>
+          <div class="panel ops-section">
+            <div class="ops-heading"><h3>在架商品链接漏斗</h3><div class="ops-controls"><a id="pid-download" hidden>下载平台全量原表</a></div></div>
+            <div id="pid-status" role="status"></div>
+            <div id="pid-content" hidden>
+              <section class="pid-alerts" aria-labelledby="pid-alert-title">
+                <div class="ops-heading"><h4 id="pid-alert-title">漏斗异动</h4><span id="pid-alert-coverage"></span></div>
+                <div id="pid-alert-groups"></div>
+              </section>
+              <div class="pid-toolbar"><dl class="ops-facts ops-facts-cards">
+                <div><dt>在架链接</dt><dd id="pid-count"></dd></div>
+                <div><dt>当日列报 / 在架</dt><dd id="pid-coverage"></dd></div>
+                <div><dt>近 7 天基准</dt><dd id="pid-period"></dd></div>
+              </dl></div>
+              <div class="pid-controls">
+                <input id="pid-filter" type="search" aria-label="查找商品 ID、名称或规格" placeholder="搜索 ID、商品或规格">
+                <label>筛选 <select id="pid-scope"><option value="all">全部在架</option></select></label>
+                <label>排序 <select id="pid-sort"><option value="gmv">GMV 占比</option></select></label>
+                <button type="button" id="pid-order" aria-label="切换排序方向">降序 ↓</button>
+                <span id="pid-matches" role="status"></span>
+              </div>
+              <div class="ops-table pid-results"><table class="pid-table" aria-label="商品链接每日漏斗"><thead><tr>
+                <th scope="col">商品 / ID</th><th scope="col" data-sort="gmv">GMV 占比</th>
+                <th scope="col" data-sort="impr">曝光</th><th scope="col" data-sort="click">点击</th>
+                <th scope="col" data-sort="cart">加购买家</th><th scope="col" data-sort="orders">下单</th>
+                <th scope="col">诊断</th>
+              </tr></thead><tbody id="pid-rows"></tbody></table></div>
+            </div>
+          </div>
+        </section>
+        <section data-panel="ads" class="ads" aria-label="广告每日分析" hidden>
+          <div class="panel ops-section">
+            <div class="ops-heading"><h3>广告投放效率</h3><div class="ops-controls" id="ad-files"></div></div>
+            <div id="ad-status" role="status"></div>
+            <div id="ad-content" hidden>
+              <dl class="ops-facts ops-facts-cards" id="ad-summary"></dl>
+              <section class="ad-priorities" aria-label="广告诊断">
+                <div class="ad-detail-bar"><button type="button" id="ad-alert-tab">异常时段</button><button type="button" id="ad-review-tab">调整复盘</button></div>
+                <div id="ad-priorities" aria-live="polite"></div>
+              </section>
+              <details id="ad-shop-events" hidden><summary>全店计划调整</summary><div></div></details>
+              <div class="ops-heading"><h4>在投商品监控</h4><small id="ad-live"></small></div>
+              <div class="pid-controls ad-controls">
+                <input id="ad-filter" type="search" placeholder="搜索中文名或商品 ID" aria-label="搜索广告商品">
+                <select id="ad-scope" aria-label="筛选投放"><option value="all">全部在投</option><option value="zero">有花费无成交</option><option value="down">ROAS 较昨日下降</option></select>
+                <select id="ad-sort" aria-label="排序"><option value="spend">花费 ↓</option><option value="gmv">广告 GMV ↓</option><option value="roas">ROAS ↓</option><option value="orders">成交 ↓</option></select>
+                <select id="ad-metrics" aria-label="指标组"><option value="funnel">转化漏斗</option><option value="volume">投放表现</option><option value="efficiency">成本与转化率</option></select>
+                <select id="ad-base" aria-label="对比基准"><option value="yesterday">较昨日</option><option value="week">较前 7 日均值</option></select>
+              </div>
+              <div class="ops-table ad-monitor"><table><thead><tr id="ad-head"></tr></thead><tbody id="ad-products"></tbody></table></div>
+            </div>
+          </div>
+        </section>
+        <section data-panel="buyers" aria-label="新老客" hidden>
+          <div class="panel ops-section">
+            <h3>近 7 天下单买家</h3><div id="ops-buyers-status" role="status"></div>
+            <div class="ops-table"><table><thead><tr><th>日期</th><th>下单买家</th><th>新客人数</th><th>新客占比</th><th>老客人数</th><th>老客占比</th></tr></thead><tbody id="ops-buyers"></tbody></table></div>
+          </div>
+        </section>
+      </section>
+      <dialog id="lightbox"><button id="dismiss">关闭 ×</button><img id="large" alt="商品图放大预览"></dialog>
+    </main>
+  </div>
+</div>
+</body></html>

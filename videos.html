@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频发布 · 运营工作台</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/promo_ops.css"><link rel="stylesheet" href="/videos.css"><script defer src="/videos.js"></script></head>
+<body>
+<div class="wb-shell">
+  <aside class="wb-sidebar" id="wb-sidebar" aria-label="工作台导航">
+    <div class="wb-side-head">
+      <a class="brand" href="/#home"><span class="mark" aria-hidden="true">▧</span> AcmeBeauty <small>/</small> <span>店铺运营</span></a>
+      <div class="wb-store"><span class="wb-dot" aria-hidden="true"></span><span>印尼 · C / Mall</span></div>
+    </div>
+    <nav class="wb-nav" aria-label="工作台板块">
+      <a href="/#home" class="wb-item wb-item-top">工作台首页</a>
+
+      <div class="wb-group">
+        <a href="/#operations" class="wb-group-title">经营分析</a>
+        <a href="/#operations" class="wb-item">店铺总览</a>
+        <a href="/#operations/channels" class="wb-item">渠道表现</a>
+        <a href="/#operations/links" class="wb-item">商品链接</a>
+        <a href="/#operations/ads" class="wb-item">广告分析</a>
+        <a href="/#operations/buyers" class="wb-item">新老客</a>
+      </div>
+
+      <div class="wb-group">
+        <a href="/#marketing" class="wb-group-title">营销操作</a>
+        <a href="/#marketing" class="wb-item">营销总览</a>
+        <details class="wb-sub">
+          <summary>价格管理</summary>
+          <a href="/#marketing/discount" class="wb-item">商品折扣改价</a>
+          <a href="/#marketing/flash" class="wb-item">闪购改价与启停</a>
+        </details>
+        <details class="wb-sub">
+          <summary>活动报名</summary>
+          <a href="/#marketing/nominate" class="wb-item">商品活动提报</a>
+          <a href="/#marketing/cofund" class="wb-item">共同出资券报名</a>
+          <a href="/#marketing/vouchers" class="wb-item">商品满减券</a>
+        </details>
+        <details class="wb-sub">
+          <summary>活动退出</summary>
+          <a href="/#marketing/flash_exit" class="wb-item">退出店铺闪购</a>
+          <a href="/#marketing/campaign_exit" class="wb-item">退出平台大促</a>
+          <a href="/#marketing/live_exit" class="wb-item">退出达人专属直播</a>
+        </details>
+        <details class="wb-sub">
+          <summary>佣金与广告</summary>
+          <a href="/#marketing/ams_rate" class="wb-item">AMS 公开佣金</a>
+          <a href="/#marketing/roas" class="wb-item">广告目标 ROAS</a>
+        </details>
+        <details class="wb-sub">
+          <summary>巡检与记录</summary>
+          <a href="/#marketing/checks" class="wb-item">营销巡检</a>
+          <a href="/#marketing/ams" class="wb-item">AMS 监控</a>
+          <a href="/#marketing/history" class="wb-item">营销操作记录</a>
+        </details>
+      </div>
+
+      <div class="wb-group">
+        <a href="/#products" class="wb-group-title">商品管理</a>
+        <a href="/#products/listing" class="wb-item">新品上架</a>
+        <a href="/#products/edit" class="wb-item">商品换图</a>
+        <a href="/#products/copy" class="wb-item">标题与描述</a>
+        <a href="/#products/cloud" class="wb-item">媒体上传</a>
+        <a href="/#products/history" class="wb-item">执行记录</a>
+      </div>
+
+      <div class="wb-group">
+        <span class="wb-group-title wb-group-static">内容发布</span>
+        <a href="/videos" class="wb-item wb-item-ext" aria-current="page"><span>视频发布</span><small class="wb-pill">C / Mall</small></a>
+      </div>
+    </nav>
+  </aside>
+  <div class="wb-backdrop" id="wb-backdrop" hidden></div>
+
+  <div class="wb-main">
+    <header class="wb-topbar">
+      <div class="wb-top-left">
+        <button type="button" class="wb-menu-btn" id="wb-menu-btn" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+        <div class="wb-crumb"><span>内容发布</span><b>视频发布</b></div>
+      </div>
+      <div class="shop"><span class="wb-dot" aria-hidden="true"></span>印尼 · C 店 / Mall 店</div>
+    </header>
+
+    <main class="wb-canvas video-layout">
+      <div class="video-bar panel video-banner">
+        <div><h2>Mac 自动发布</h2><small>每天北京时间 20:00 · 当天文件夹 · C 店及 Mall 店</small></div>
+        <div class="video-banner-actions"><b id="schedule-state">读取中…</b> <button id="toggle" disabled>更改定时状态</button></div>
+      </div>
+
+      <div class="video-grid">
+        <section class="panel video-picker">
+          <div class="video-bar">
+            <h2>指定视频发布</h2>
+            <div class="video-controls">
+              <label>素材日期 <input type="date" id="day"></label>
+              <button id="previous">前一天</button>
+              <button id="reload">刷新素材</button>
+              <label>目标店铺 <select id="store"><option value="both">两个店铺</option><option value="c">仅 C 店</option><option value="mall">仅 Mall 店</option></select></label>
+            </div>
+          </div>
+          <p><small>NAS_SHARE / 内容部 / 成片 / Shopee / ID</small></p>
+          <label class="video-all"><input type="checkbox" id="all"> 全选视频</label>
+          <div id="files"></div>
+          <div class="video-bar video-footer"><span id="count">已选 0 条</span><button id="start" class="primary" disabled>发布选中视频</button></div>
+        </section>
+
+        <div class="video-side">
+          <section class="panel">
+            <div class="video-bar"><h2>任务反馈</h2><button id="stop" disabled>停止本次任务</button></div>
+            <label class="video-select">任务 <select id="runs"></select></label>
+            <pre id="log">暂无工作台运行记录</pre>
+            <p id="message" role="status"></p>
+          </section>
+          <section class="panel">
+            <div class="video-bar"><h2>公司 Windows 反馈</h2><a class="hub-more" href="/videos/windows.zip" download>下载定时发布包 ↓</a></div>
+            <p><small id="receiver"></small></p>
+            <div class="video-controls"><label>运行记录 <select id="win-runs"></select></label> <button id="win-refresh">刷新反馈</button></div>
+            <pre id="win-log">正在读取本机接收的反馈…</pre>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Mac 最近发布回执</h2>
+        <div class="ops-table"><table><thead><tr><th>时间</th><th>店铺</th><th>视频</th><th>关联商品 ID</th><th>状态</th><th>视频 ID</th></tr></thead><tbody id="receipts"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,13 @@
+import os from 'node:os';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+const require=createRequire(os.homedir()+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/package.json');
+const {Workbook,SpreadsheetFile}=await import(pathToFileURL(require.resolve('@oai/artifact-tool')));
+const [output]=process.argv.slice(2);
+let input='';
+for await(const chunk of process.stdin) input+=chunk;
+const rows=JSON.parse(input);
+const book=Workbook.create();
+const sheet=book.worksheets.add('Data');
+sheet.getRangeByIndexes(6,0,rows.length,rows[0].length).values=rows;
+await (await SpreadsheetFile.exportXlsx(book)).save(output);
